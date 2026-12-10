@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Délices d'Imora — الموقع متوقف مؤقتاً</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--cyan:#59f2ff;--ink:#e8f2ec;--mut:#9db3a8}
+body{background:#04070a;color:var(--ink);font-family:'Segoe UI',Tahoma,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 34px}
+/* ---------- scene ---------- */
+.scene{position:relative;width:100%;max-width:980px;aspect-ratio:16/10.5;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#0d1a16 0%,#060d0b 55%,#02040a 100%)}
+@media(max-width:640px){.scene{aspect-ratio:4/3.6}}
+.ceiling{position:absolute;left:-10%;right:-10%;top:0;height:26%;background:repeating-linear-gradient(90deg,rgba(160,200,180,.05) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(160,200,180,.045) 0 1px,transparent 1px 26px);transform:perspective(320px) rotateX(38deg);transform-origin:top}
+.floor{position:absolute;left:-15%;right:-15%;bottom:0;height:42%;background:repeating-linear-gradient(90deg,rgba(140,190,165,.06) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(140,190,165,.05) 0 1px,transparent 1px 30px),linear-gradient(180deg,#0a1512,#050a08);transform:perspective(340px) rotateX(52deg);transform-origin:bottom}
+.cub{position:absolute;bottom:20%;width:22%;height:34%;background:linear-gradient(180deg,rgba(30,48,42,.55),rgba(10,18,15,.2));border:1px solid rgba(150,200,175,.06)}
+.cub.l{left:2%;transform:skewY(4deg)}.cub.r{right:2%;transform:skewY(-4deg)}
+.lightwrap{position:absolute;inset:0;animation:flick 7s infinite}
+.lightwrap.burst{animation:flick .55s infinite}
+@keyframes flick{0%,100%{opacity:1}3%{opacity:.86}4%{opacity:1}38%{opacity:1}39%{opacity:.72}40%{opacity:1}41%{opacity:.9}42%{opacity:1}71%{opacity:1}72%{opacity:.8}73%{opacity:1}}
+.panel{position:absolute;top:5.5%;left:50%;transform:translateX(-50%);width:36%;height:6.5%;background:#eafff3;border-radius:4px;box-shadow:0 0 34px 10px rgba(205,255,226,.5),0 0 120px 40px rgba(170,255,210,.18)}
+.cone{position:absolute;top:11%;left:50%;transform:translateX(-50%);width:74%;height:62%;background:linear-gradient(180deg,rgba(215,255,232,.16),rgba(215,255,232,.015) 78%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(6px)}
+.desk{position:absolute;bottom:15%;left:50%;transform:translateX(-50%);width:56%;height:4.5%;background:linear-gradient(180deg,#cfc6b4,#8f8672);border-radius:3px;box-shadow:0 18px 30px rgba(0,0,0,.55)}
+.desk::before{content:'';position:absolute;left:4%;top:100%;width:5%;height:340%;background:#6f6757}
+.desk::after{content:'';position:absolute;right:2%;top:100%;width:26%;height:340%;background:linear-gradient(180deg,#a99f88,#7c7462);border-radius:2px}
+.crt{position:absolute;bottom:19.5%;left:50%;transform:translateX(-50%);width:31%;aspect-ratio:4/3.1;background:linear-gradient(160deg,#ddd3bd,#b3a888);border-radius:7% 7% 9% 9%/9% 9% 12% 12%;box-shadow:0 10px 26px rgba(0,0,0,.6),inset 0 2px 3px rgba(255,255,255,.35);padding:6.5% 6% 9%}
+.screen{position:relative;width:100%;height:100%;background:radial-gradient(90% 90% at 50% 45%,#16262e 0%,#0a141b 70%,#060b10 100%);border-radius:9%/12%;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 24px rgba(0,0,0,.75)}
+.screen::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 3px);pointer-events:none}
+.screen::after{content:'';position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 18%,rgba(255,255,255,.10),transparent 60%);pointer-events:none}
+.scr-txt{font-family:'Courier New',ui-monospace,monospace;font-weight:700;color:var(--cyan);text-shadow:0 0 6px rgba(89,242,255,.9),0 0 22px rgba(89,242,255,.55),0 0 46px rgba(89,242,255,.3);letter-spacing:.06em;animation:scrflick 5s infinite}
+@keyframes scrflick{0%,100%{opacity:1}47%{opacity:1}48%{opacity:.82}49%{opacity:1}83%{opacity:.94}84%{opacity:1}}
+.led{position:absolute;bottom:3.2%;right:8%;width:5px;height:5px;border-radius:50%;background:#57ff9a;box-shadow:0 0 6px #57ff9a}
+.kb{position:absolute;bottom:16.2%;left:47%;transform:translateX(-50%) rotate(-1deg);width:26%;height:2.6%;background:linear-gradient(180deg,#d8cfb8,#a79c82);border-radius:3px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.chair{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:17%;aspect-ratio:1/1.5}
+.chair .back{position:absolute;top:0;left:6%;right:6%;height:58%;background:linear-gradient(180deg,#12211b,#070d0a);border-radius:46% 46% 30% 30%/38% 38% 22% 22%;box-shadow:0 14px 30px rgba(0,0,0,.65)}
+.chair .stem{position:absolute;top:56%;left:47%;width:6%;height:30%;background:#39463f}
+.chair .base{position:absolute;bottom:2%;left:12%;right:12%;height:6%;background:#232e29;border-radius:50%}
+.vig{position:absolute;inset:0;background:radial-gradient(85% 75% at 50% 46%,transparent 55%,rgba(0,0,0,.72) 100%);pointer-events:none}
+@media(prefers-reduced-motion:reduce){.lightwrap,.scr-txt{animation:none}}
+/* ---------- info panel ---------- */
+.panel-info{width:calc(100% - 32px);max-width:640px;margin-top:-26px;position:relative;z-index:3;background:rgba(10,20,16,.82);border:1px solid rgba(150,220,190,.14);border-radius:20px;padding:30px 24px 26px;text-align:center;backdrop-filter:blur(8px);box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.logo{width:88px;height:88px;border-radius:50%;object-fit:cover;border:2px solid rgba(200,255,225,.35);display:block;margin:0 auto 12px;background:#fff}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:25px;color:#f2f7f3}
+.sub{font-size:12px;color:var(--mut);letter-spacing:2.5px;margin-top:4px}
+.status{font-size:23px;font-weight:800;color:#ff8f7d;margin-top:20px}
+.status-fr{font-size:14px;color:var(--mut);margin-top:5px}
+.big{font-size:clamp(24px,5.4vw,34px);font-weight:800;line-height:1.5;margin-top:20px;color:#eafff2;text-shadow:0 0 18px rgba(140,255,200,.25)}
+.explain{font-size:16px;line-height:1.9;color:#c9d8cf;margin-top:12px}
+.btn{display:inline-block;margin-top:24px;background:#25d366;color:#fff;font-weight:800;font-size:18px;text-decoration:none;padding:15px 36px;border-radius:999px;box-shadow:0 10px 26px rgba(37,211,102,.3)}
+.btn small{display:block;font-size:13px;font-weight:400;opacity:.92;margin-top:2px}
+.btn-home{background:#123c2e;border:1px solid rgba(150,220,190,.35);box-shadow:none}
+.wa-small{display:inline-block;margin-top:16px;color:#7fe6a8;font-size:15px;text-decoration:none}
+.foot{margin-top:24px;font-size:12.5px;color:#6e8578}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true">
+  <div class="ceiling"></div><div class="floor"></div>
+  <div class="cub l"></div><div class="cub r"></div>
+  <div class="lightwrap"><div class="cone"></div><div class="panel"></div></div>
+  <div class="desk"></div>
+  <div class="crt"><div class="screen"><div class="scr-txt" style="font-size:clamp(26px,6vw,52px)">متوقف</div></div><div class="led"></div></div>
+  <div class="kb"></div>
+  <div class="chair"><div class="back"></div><div class="stem"></div><div class="base"></div></div>
+  <div class="vig"></div>
+</div>
+
+<div class="panel-info">
+  <img class="logo" src="data:image/jpeg;base64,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" alt="شعار Les Délices d'Imora">
+  <h1>Les Délices d'Imora</h1>
+  <div class="sub">PÂTISSERIE SUR COMMANDE</div>
+  <div class="status">الموقع متوقف مؤقتاً</div>
+  <div class="status-fr">Site temporairement indisponible</div>
+  <div class="big">للاشتراك تواصل مع المطور</div>
+  <p class="explain">المنيو والطلبات موقوفة درك. باش يرجع الموقع يخدم، تواصلي مع المطور في واتساب.</p>
+  <a class="btn" href="https://wa.me/213797475073?text=%D8%B3%D9%84%D8%A7%D9%85%20Ismail%D8%8C%20%D8%A8%D8%BA%D9%8A%D8%AA%20%D9%86%D8%AE%D9%84%D8%B5%20%D9%88%D9%86%D8%B1%D8%AC%D8%B9%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%AA%D8%A7%D8%B9%D9%8A">تواصل عبر واتساب<small dir="ltr">0797 47 50 73</small></a>
+  <div class="foot">© 2026 Les Délices d'Imora</div>
+</div>
+<script>
+var lw=document.querySelector('.lightwrap'),burstT=null,last=0;
+function burst(){var n=Date.now();if(n-last<140)return;last=n;lw.classList.add('burst');clearTimeout(burstT);burstT=setTimeout(function(){lw.classList.remove('burst')},650)}
+window.addEventListener('pointermove',burst,{passive:true});
+window.addEventListener('touchstart',burst,{passive:true});
+</script>
+</body>
+</html>
